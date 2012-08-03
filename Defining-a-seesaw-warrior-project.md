@@ -76,3 +76,16 @@ _Example_:
         stats = ItemValue("stats")
       )
     )
+
+To run your pipeline, you install the seesaw kit and run the pipeline file with the `run-pipeline` command.
+
+## Warrior projects
+
+The ArchiveTeam Warrior can run seesaw kit pipelines. The warrior needs a few extras besides the pipeline file:
+
+1. The project should be in a public Git repository (e.g., on GitHub). The warrior will clone this repository before running the project.
+2. The pipeline definition should be in a file called `pipeline.py` in the project's root directory.
+3. If your project has any extra requirements you should create an executable `warrior-install.sh` Bash script that installs your dependencies. You may use `sudo` to perform the installations.
+4. Your project pipeline should download files to the `data` subdirectory (which is mapped to a special drive in the warrior VM).
+
+See the [example-seesaw-project](https://github.com/ArchiveTeam/example-seesaw-project) for a (very simple) example.
