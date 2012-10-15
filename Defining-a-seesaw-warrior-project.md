@@ -27,55 +27,59 @@ Your pipeline definition is a normal Python file that initializes `project` and 
 
 _Example_:
 
-    project = Project(
-      title = "Example project",
-      project_html = """
-        <img class="project-logo" alt="Project logo" src="http://archive.org/images/glogo.png" height="50px" />
-        <h2>Example project <span class="links"><a href="http://example.com/">Example website</a> &middot; <a href="http://example.heroku.com/">Leaderboard</a></span></h2>
-        <p>This is an example project. Under a logo and title there's some room for extra information.</p>
-      """,
-      utc_deadline = datetime.datetime(2013,1,1, 12,0,0)
-    )
+```python
+project = Project(
+  title = "Example project",
+  project_html = """
+    <img class="project-logo" alt="Project logo" src="http://archive.org/images/glogo.png" height="50px" />
+    <h2>Example project <span class="links"><a href="http://example.com/">Example website</a> &middot; <a href="http://example.heroku.com/">Leaderboard</a></span></h2>
+    <p>This is an example project. Under a logo and title there's some room for extra information.</p>
+  """,
+  utc_deadline = datetime.datetime(2013,1,1, 12,0,0)
+)
+```
 
 `pipeline` is an instance of `seesaw.pipeline.Pipeline` that defines the actual sequence of tasks that should be executed for each item. It is possible to implement your own tasks (more on that later, TODO), but for most common tasks you can use one of the predefined implementations.
 
 _Example_:
 
-    pipeline = Pipeline(
-      GetItemFromTracker("http://tracker.archiveteam.org/example", downloader),
-      WgetDownload([ "./wget-warc-lua",
-          "-U", USER_AGENT,
-          "-nv",
-          "-o", ItemInterpolation("%(item_dir)s/wget.log"),
-          "--lua-script", "picplz-user.lua",
-          "--directory-prefix", ItemInterpolation("%(item_dir)s/files"),
-          "--force-directories",
-          "-e", "robots=off",
-          "--page-requisites", "--span-hosts",
-          "--warc-file", ItemInterpolation("%(item_dir)s/%(warc_file_base)s"),
-          "--warc-header", "operator: Archive Team",
-          "--warc-header", "picplz-dld-script-version: " + VERSION,
-          "--warc-header", ItemInterpolation("picplz-user-id: %(item_name)s"),
-          ItemInterpolation("http://api.picplz.com/api/v2/user.json?id=%(item_name)s&include_detail=1&include_pics=1&pic_page_size=100")
-        ],
-        max_tries = 2,
-        accept_on_exit_code = [ 0, 8 ],
-        env = { "picplz_lua_json": ItemInterpolation("%(item_dir)s/%(warc_file_base)s.json") })
-      ),
-      RsyncUpload(
-        target = "fos.textfiles.com::picplz/%s/" % downloader,
-        target_source_path = "data/",
-        files = [
-          ItemInterpolation("%(prefix_dir)s/%(warc_file_base)s.warc.gz"),
-          ItemInterpolation("%(prefix_dir)s/%(warc_file_base)s.json")
-        ],
-        bwlimit=ConfigValue(name="Rsync bwlimit", default="0")
-      ),
-      SendDoneToTracker(
-        tracker_url = "http://tracker.archiveteam.org/example",
-        stats = ItemValue("stats")
-      )
-    )
+```python
+pipeline = Pipeline(
+  GetItemFromTracker("http://tracker.archiveteam.org/example", downloader),
+  WgetDownload([ "./wget-warc-lua",
+      "-U", USER_AGENT,
+      "-nv",
+      "-o", ItemInterpolation("%(item_dir)s/wget.log"),
+      "--lua-script", "picplz-user.lua",
+      "--directory-prefix", ItemInterpolation("%(item_dir)s/files"),
+      "--force-directories",
+      "-e", "robots=off",
+      "--page-requisites", "--span-hosts",
+      "--warc-file", ItemInterpolation("%(item_dir)s/%(warc_file_base)s"),
+      "--warc-header", "operator: Archive Team",
+      "--warc-header", "picplz-dld-script-version: " + VERSION,
+      "--warc-header", ItemInterpolation("picplz-user-id: %(item_name)s"),
+      ItemInterpolation("http://api.picplz.com/api/v2/user.json?id=%(item_name)s&include_detail=1&include_pics=1&pic_page_size=100")
+    ],
+    max_tries = 2,
+    accept_on_exit_code = [ 0, 8 ],
+    env = { "picplz_lua_json": ItemInterpolation("%(item_dir)s/%(warc_file_base)s.json") })
+  ),
+  RsyncUpload(
+    target = "fos.textfiles.com::picplz/%s/" % downloader,
+    target_source_path = "data/",
+    files = [
+      ItemInterpolation("%(prefix_dir)s/%(warc_file_base)s.warc.gz"),
+      ItemInterpolation("%(prefix_dir)s/%(warc_file_base)s.json")
+    ],
+    bwlimit=ConfigValue(name="Rsync bwlimit", default="0")
+  ),
+  SendDoneToTracker(
+    tracker_url = "http://tracker.archiveteam.org/example",
+    stats = ItemValue("stats")
+  )
+)
+```
 
 To run your pipeline, you install the seesaw kit and run the pipeline file with the `run-pipeline` command.
 
