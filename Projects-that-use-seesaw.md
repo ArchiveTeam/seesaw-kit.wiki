@@ -3,7 +3,9 @@ If you've written something based on seesaw, feel free to add it to this list.  
 ## ArchiveBot
 https://github.com/ArchiveTeam/ArchiveBot / http://www.archiveteam.org/index.php?title=ArchiveBot
 
-ArchiveBot's downloaders use wget-lua controlled by seesaw; using seesaw grants us the ability to spin up/spin down download workers (capacity permitting).  The pipeline is (probably) notable for a large number of custom tasks.
+ArchiveBot's downloaders use wget-lua controlled by seesaw.  The pipeline is (probably) notable for a large number of custom tasks.
+
+Seesaw was chosen for worker management (a) it has a good track record of not falling over under high load, and (b) its standard task library is well-suited to Archive Team work.
 
 ## patch-grab
 https://github.com/ArchiveTeam/patch-grab / http://archiveteam.org/index.php?title=Patch.com
