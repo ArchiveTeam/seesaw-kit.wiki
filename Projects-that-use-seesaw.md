@@ -5,7 +5,7 @@ https://github.com/ArchiveTeam/ArchiveBot / http://www.archiveteam.org/index.php
 
 (pipeline: https://github.com/ArchiveTeam/ArchiveBot/blob/master/pipeline/pipeline.py)
 
-ArchiveBot's downloaders use wget-lua controlled by seesaw.  The pipeline is (probably) notable for its large number of custom tasks.
+ArchiveBot's downloaders use wget-lua controlled by seesaw.  The pipeline is (probably) notable for its large number of custom tasks and its redirect-stdout-to-Redis modification.
 
 Seesaw was chosen for worker management (a) it has a good track record of not falling over under high load, and (b) its standard task library is well-suited to Archive Team work.
 
