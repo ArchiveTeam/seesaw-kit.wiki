@@ -39,7 +39,7 @@ project = Project(
 )
 ```
 
-`pipeline` is an instance of `seesaw.pipeline.Pipeline` that defines the actual sequence of tasks that should be executed for each item. It is possible to implement your own tasks (more on that later, TODO), but for most common tasks you can use one of the predefined implementations.
+`pipeline` is an instance of `seesaw.pipeline.Pipeline` that defines the actual sequence of tasks that should be executed for each item. It is possible to implement your own tasks (one of the simplest examples is [`CheckIP`](https://github.com/ArchiveTeam/urls-grab/blob/master/pipeline.py#L83)), but for most common tasks you can use one of the predefined implementations.
 
 _Example_:
 
